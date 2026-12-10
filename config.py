@@ -21,6 +21,7 @@ class Config:
     num_samples: int = 100
     seed: int = 0
     pointodyssey_root: str = "datasets/pointodyssey/sample"
+    split_mode: str = "temporal"
     stride: int = 5
     image_norm: str = "none"
     patch_size: int = 16
@@ -108,7 +109,8 @@ def get_dataset(cfg: Config, split: str = "train"):
             size=cfg.height,
             num_queries=cfg.num_queries,
             num_samples=cfg.num_samples,
-            seed=cfg.seed
+            seed=cfg.seed,
+            split_mode=cfg.split_mode
         )
     raise ValueError(cfg.data)
 
@@ -192,3 +194,4 @@ if __name__ == "__main__":
         pidx = patch_index_from_uv(batch["query_uv"], cfg)
     assert pidx.min() >= 0 and pidx.max() < cfg.num_patches
     print("OK: batch matches the contract")
+
