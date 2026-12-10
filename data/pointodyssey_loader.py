@@ -72,7 +72,14 @@ class PointOdysseyClips:
     """numpy-only core, get_sample(idx) returns a dict of numpy arrs"""
 
     def __init__(self, root, split="train", num_frames=4, stride=5, size=224,
-                 num_queries=256, num_samples=1000, same_time_only=False, seed=0):
+                 num_queries=256, num_samples=1000, same_time_only=False, seed=0,
+                 split_mode="temporal"):
+        self.split_mode = split_mode
+        if split_mode == "scene":
+            root = os.path.join(root, split)
+        elif split_mode != "temporal":
+            raise ValueError(f"Unknown split mode: {split_mode}")
+
         scene_dirs = sorted(os.path.dirname(p) for p in
                             glob.glob(os.path.join(root, "*", "anno.npz")))
         if not scene_dirs:
@@ -93,6 +100,9 @@ class PointOdysseyClips:
                                  f"needs more than {span}. Lower stride or num_frames.")
 
     def frame_range(self, scene):
+        if self.split_mode == "scene":
+            return 0, scene.T
+
         a, b = SPLITS[self.split]
         return int(a * scene.T), int(b * scene.T)
 
