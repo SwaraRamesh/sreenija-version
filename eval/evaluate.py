@@ -78,6 +78,7 @@ def load_model_predict_fn(checkpoint, overrides=None, align_scale=True):
             for k, v in items:
                 if k in names:
                     setattr(cfg, k, v)
+    cfg.device = "cuda" if torch.cude.is_available() else "cpu"
     for k, v in (overrides or {}).items():
         setattr(cfg, k, v)
     cfg.__post_init__()
